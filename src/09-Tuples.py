@@ -1,0 +1,66 @@
+thistuple = ("apple", "banana", "cherry")
+print(thistuple)
+
+#Tuples can also be created without the parentheses:
+thistuple = "apple", "banana", "cherry"
+print(thistuple)
+
+#Allow Duplicates
+thistuple = ("apple", "banana", "cherry", "apple", "cherry")
+print(thistuple)
+
+# A tuple can contain different data types
+tuple1 = ("abc", 34, True, 40, "male")
+
+
+# Change Tuple Values
+# Once a tuple is created, you cannot change its values. Tuples are unchangeable, or immutable as it also is called.
+#
+# But there is a workaround. You can convert the tuple into a list, change the list, and convert the list back into a tuple.
+
+x = ("apple", "banana", "cherry")
+y = list(x)
+y[1] = "kiwi"
+x = tuple(y)
+
+print(x)
+
+
+# Add tuple to a tuple. You are allowed to add tuples to tuples,
+# so if you want to add one item, (or many), create a new tuple with the item(s), and add it to the existing tuple
+
+thistuple = ("apple", "banana", "cherry")
+y = ("orange",)
+thistuple += y
+
+print(thistuple)
+
+# Unpacking a Tuple
+# in Python, we are also allowed to extract the values back into variables. This is called "unpacking":
+fruits = ("apple", "banana", "cherry")
+
+(green, yellow, red) = fruits
+
+print(green)
+print(yellow)
+print(red)
+
+# Using Asterisk*
+# If the number of variables is less than the number of values, you can add an * to the variable name and the values will be assigned to the variable as a list
+fruits = ("apple", "banana", "cherry", "strawberry", "raspberry")
+
+(green, yellow, *red) = fruits
+
+print(green)
+print(yellow)
+print(red)
+
+# If the asterisk is added to another variable name than the last,
+# Python will assign values to the variable until the number of values left matches the number of variables left.
+fruits = ("apple", "mango", "papaya", "pineapple", "cherry")
+
+(green, *tropic, red) = fruits
+
+print(green)
+print(tropic)
+print(red)
